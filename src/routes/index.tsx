@@ -31,17 +31,17 @@ function Index() {
           <div>
             <div className="eyebrow">{t("Nghịch lý kỹ năng", "The Skills Paradox")}</div>
             <h1>
-              {t("Chúng ta có nhiều kỹ năng hơn.", "We have more skills.")}
+              {t(
+                "Không phải tích lũy thêm những khuôn mẫu bên ngoài,",
+                "Not accumulating external templates,",
+              )}
               <span className="question">
-                {t("Nhưng chúng ta có thực sự năng lực hơn?", "But are we more capable?")}
+                {t(
+                  "mà là đánh thức cấu trúc năng lực bên trong.",
+                  "but awakening the architecture of capability within.",
+                )}
               </span>
             </h1>
-            <p className="hero-subtitle">
-              {t(
-                "Không phải tích lũy thêm những khuôn mẫu bên ngoài, mà là đánh thức cấu trúc năng lực bên trong.",
-                "Not accumulating external templates, but awakening the architecture of capability within.",
-              )}
-            </p>
             <p className="hero-copy">
               {t(
                 "Khi thiếu đi sự thấu hiểu bản thân, càng nhiều kỹ năng đôi khi chỉ khiến ta chạy nhanh hơn trên một con đường không thuộc về mình. Chúng tôi xây dựng một kiến trúc phát triển con người toàn diện: nơi tri thức, kỹ năng và nội lực được tích hợp để mỗi cá nhân không chỉ thích nghi thụ động, mà có đủ bản lĩnh để tự định hướng và đồng kiến tạo giá trị.",

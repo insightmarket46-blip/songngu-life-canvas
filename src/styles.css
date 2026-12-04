@@ -312,8 +312,8 @@
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.13fr 1fr;
-  gap: 64px;
+  grid-template-columns: 1fr 1.22fr;
+  gap: 48px;
   align-items: center;
 }
 .hero .eyebrow {
@@ -330,14 +330,6 @@
 .hero h1 .question {
   display: block;
   color: var(--primary);
-}
-.hero-subtitle {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-style: italic;
-  font-size: 19px;
-  line-height: 1.65;
-  margin-top: 26px;
 }
 .hero-copy {
   font-size: 14px;
@@ -383,7 +375,7 @@
   perspective: 1200px;
 }
 .concept-card {
-  padding: 32px;
+  padding: 36px;
   border-radius: 16px;
   border: 1px solid var(--figure-border);
   background: var(--figure-surface);
@@ -1330,7 +1322,7 @@
     grid-template-columns: 1fr;
   }
   .concept-visual {
-    max-width: 620px;
+    max-width: 760px;
     margin-inline: auto;
   }
 }
@@ -1362,10 +1354,6 @@
   .hero h1 {
     font-size: 33px;
     line-height: 1.2;
-  }
-  .hero-subtitle {
-    font-size: 17px;
-    margin-top: 22px;
   }
   .hero-copy {
     font-size: 14px;
