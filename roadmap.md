@@ -1,4 +1,5 @@
 # Website delivery
+- [x] Update bilingual homepage copy, framed FIG. 01 image and accessible spring pointer tilt; verify desktop and mobile.
 - [x] Integrate the supplied interactive philosophy page with bilingual pillars, comparison, reflective principles and existing navigation.
 - [x] Build bilingual public pages and precise gaps section from supplied briefs.
 - [x] Verify language switching, navigation, framework, proposed course and mobile layout.

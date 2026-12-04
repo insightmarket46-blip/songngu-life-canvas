@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Info, Plus } from "lucide-react";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { figureTilt } from "@/lib/figure-tilt";
 import { gaps, philosophies, navItems } from "@/lib/site-content";
 import { useLanguage } from "./language";
 import reflection from "@/assets/reflection-study.jpg.asset.json";
@@ -72,32 +74,65 @@ export function GapsSection() {
 }
 export function ConceptVisual() {
   const { t } = useLanguage();
+  const reducedMotion = useReducedMotion();
+  const targetX = useMotionValue(0);
+  const targetY = useMotionValue(0);
+  const targetScale = useMotionValue(1);
+  const spring = { stiffness: 180, damping: 24, mass: 0.8 };
+  const rotateX = useSpring(targetX, spring);
+  const rotateY = useSpring(targetY, spring);
+  const scale = useSpring(targetScale, spring);
+  const resetTilt = () => {
+    targetX.set(0);
+    targetY.set(0);
+    targetScale.set(1);
+  };
   return (
     <figure className="concept-visual">
-      <div className="visual-top">
-        <span>{t("KIẾN TRÚC NĂNG LỰC CON NGƯỜI", "HUMAN CAPABILITY ARCHITECTURE")}</span>
-        <span>FIG. 01</span>
-      </div>
-      <img
-        className="concept-image"
-        src={capabilityArchitecture.url}
-        alt={t(
-          "Kiến trúc năng lực con người: Human Capability kết nối Life Skills, Human Development, Human Agency và Integration trên nền tảng Genius và Synergy.",
-          "Human capability architecture: Human Capability connects Life Skills, Human Development, Human Agency and Integration, grounded in Genius and Synergy.",
-        )}
-        fetchPriority="high"
-      />
+      <motion.div
+        className="concept-card"
+        style={{ rotateX, rotateY, scale }}
+        onPointerMove={(event) => {
+          if (
+            reducedMotion ||
+            event.pointerType !== "mouse" ||
+            !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+          )
+            return;
+          const bounds = event.currentTarget.getBoundingClientRect();
+          const tilt = figureTilt(
+            event.clientX - bounds.left,
+            event.clientY - bounds.top,
+            bounds.width,
+            bounds.height,
+          );
+          targetX.set(tilt.rotateX);
+          targetY.set(tilt.rotateY);
+          targetScale.set(1.015);
+        }}
+        onPointerLeave={resetTilt}
+        onPointerCancel={resetTilt}
+      >
+        <div className="visual-top">
+          <span>{t("KIẾN TRÚC NĂNG LỰC CON NGƯỜI", "HUMAN CAPABILITY ARCHITECTURE")}</span>
+          <span>FIG. 01</span>
+        </div>
+        <img
+          className="concept-image"
+          src={capabilityArchitecture.url}
+          alt={t(
+            "Kiến trúc năng lực con người: Human Capability kết nối Life Skills, Human Development, Human Agency và Integration trên nền tảng Genius và Synergy.",
+            "Human capability architecture: Human Capability connects Life Skills, Human Development, Human Agency and Integration, grounded in Genius and Synergy.",
+          )}
+          fetchPriority="high"
+        />
+      </motion.div>
       <figcaption className="visual-bottom">
         <strong>
-          {t("Kết nối.", "Connected.")}
+          {t("Hướng vào để vững vàng.", "Look inward to stand firm.")}
           <br />
-          <em>{t("Phát triển.", "Capable.")}</em>
+          <em>{t("Hướng ra để kiến tạo.", "Reach outward to create.")}</em>
         </strong>
-        <span>
-          {t("HƯỚNG VÀO × HƯỚNG RA", "INWARD × OUTWARD")}
-          <br />
-          {t("MỘT HỆ THỐNG PHÁT TRIỂN", "ONE DEVELOPMENT SYSTEM")}
-        </span>
       </figcaption>
     </figure>
   );

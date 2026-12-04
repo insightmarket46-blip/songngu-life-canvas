@@ -38,14 +38,14 @@ function Index() {
             </h1>
             <p className="hero-subtitle">
               {t(
-                "Từ phát triển kỹ năng đến phát triển con người.",
-                "From Skill Development to Human Development.",
+                "Không phải tích lũy thêm những khuôn mẫu bên ngoài, mà là đánh thức cấu trúc năng lực bên trong.",
+                "Not accumulating external templates, but awakening the architecture of capability within.",
               )}
             </p>
             <p className="hero-copy">
               {t(
-                "Một hệ thống giáo dục giúp mỗi người hiểu bản thân, phát triển những năng lực thiết yếu và chủ động kiến tạo cuộc sống của mình.",
-                "An educational ecosystem that helps people understand themselves, develop essential life competencies and take an active role in shaping their lives.",
+                "Khi thiếu đi sự thấu hiểu bản thân, càng nhiều kỹ năng đôi khi chỉ khiến ta chạy nhanh hơn trên một con đường không thuộc về mình. Chúng tôi xây dựng một kiến trúc phát triển con người toàn diện: nơi tri thức, kỹ năng và nội lực được tích hợp để mỗi cá nhân không chỉ thích nghi thụ động, mà có đủ bản lĩnh để tự định hướng và đồng kiến tạo giá trị.",
+                "Without self-understanding, acquiring more skills often just makes us run faster down a path that isn't ours. We build a holistic human development architecture—integrating knowledge, skills, and inner strength so every individual can move beyond passive adaptation to self-directed agency and collective co-creation.",
               )}
             </p>
             <div className="hero-actions">
@@ -63,8 +63,14 @@ function Index() {
               </Button>
             </div>
             <Link to="/philosophy" className="hero-foundation-link">
-              <span>{t("Nền tảng triết lý", "Foundational philosophy")}</span>
+              <span>{t("Nền tảng triết lý", "Philosophical foundation")}</span>
               <strong>Genius · Human Development · Synarchy</strong>
+              <small>
+                {t(
+                  "Nhận diện tiềm năng · Nuôi dưỡng nội lực · Đồng kiến tạo tự chủ",
+                  "Unique Potential · Inner Capacity · Autonomous Co-creation",
+                )}
+              </small>
               <ArrowUpRight size={16} />
             </Link>
           </div>
