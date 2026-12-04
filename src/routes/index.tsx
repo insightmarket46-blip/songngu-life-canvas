@@ -1,23 +1,170 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/components/site/language";
+import {
+  ConceptVisual,
+  GapsSection,
+  PhilosophySection,
+  FrameworkSection,
+  SectionHeading,
+  Principles,
+  CourseFeature,
+  Resources,
+  FinalInvitation,
+} from "@/components/site/blocks";
+import { pageHead } from "@/lib/site-content";
 export const Route = createFileRoute("/")({
+  head: () =>
+    pageHead(
+      "Hiểu bản thân. Phát triển tiềm năng.",
+      "Khám phá nghịch lý kỹ năng và hệ thống giáo dục kết nối Life Skills với Human Development, giúp mỗi người hiểu bản thân và phát triển năng lực sống.",
+    ),
   component: Index,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { t } = useLanguage();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <section className="hero container">
+        <div className="hero-grid">
+          <div>
+            <div className="eyebrow">{t("Nghịch lý kỹ năng", "The Skills Paradox")}</div>
+            <h1>
+              {t("Chúng ta có nhiều kỹ năng hơn.", "We have more skills.")}
+              <span className="question">
+                {t("Nhưng chúng ta có thực sự năng lực hơn?", "But are we more capable?")}
+              </span>
+            </h1>
+            <p className="hero-subtitle">
+              {t(
+                "Từ phát triển kỹ năng đến phát triển con người.",
+                "From Skill Development to Human Development.",
+              )}
+            </p>
+            <p className="hero-copy">
+              {t(
+                "Một hệ thống giáo dục giúp mỗi người hiểu bản thân, phát triển những năng lực thiết yếu và chủ động kiến tạo cuộc sống của mình.",
+                "An educational ecosystem that helps people understand themselves, develop essential life competencies and take an active role in shaping their lives.",
+              )}
+            </p>
+            <div className="hero-actions">
+              <Button variant="editorial" asChild>
+                <Link to="/framework">
+                  {t("Khám phá khung năng lực", "Explore the framework")}
+                  <ArrowUpRight size={14} />
+                </Link>
+              </Button>
+              <Button variant="editorialOutline" asChild>
+                <Link to="/courses">
+                  {t("Khám phá khóa học", "Explore courses")}
+                  <ArrowUpRight size={14} />
+                </Link>
+              </Button>
+            </div>
+            <Link to="/philosophy" className="hero-foundation-link">
+              <span>{t("Nền tảng triết lý", "Foundational philosophy")}</span>
+              <strong>Genius · Human Development · Synarchy</strong>
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
+          <ConceptVisual />
+        </div>
+        <div className="hero-note">
+          <span>
+            {t(
+              "TÁI TƯ DUY GIÁO DỤC / NĂNG LỰC CON NGƯỜI / TƯƠNG LAI HỌC TẬP",
+              "RETHINKING EDUCATION / HUMAN CAPABILITY / THE FUTURE OF LEARNING",
+            )}
+          </span>
+          <a href="#gaps-title" aria-label={t("Đọc tiếp", "Continue reading")}>
+            <ArrowDown size={14} />
+          </a>
+        </div>
+      </section>
+      <PhilosophySection />
+      <GapsSection />
+      <section className="statement-band">
+        <div className="container">
+          <div className="eyebrow">
+            02 / {t("Một góc nhìn toàn diện hơn", "A more complete view")}
+          </div>
+          <h2>
+            {t(
+              "Một hệ thống giáo dục cần được thiết kế như thế nào để giúp con người phát triển toàn diện và bền vững?",
+              "What kind of education can help people develop in a more whole, integrated and sustainable way?",
+            )}
+          </h2>
+          <div className="statement-bottom">
+            <p>
+              {t(
+                "Phát triển con người không chỉ là tích lũy thêm kỹ năng, mà còn là phát triển có kết nối giữa chiều hướng ra thế giới và chiều hướng vào bên trong.",
+                "Human development is not only about acquiring more skills, but about the integrated development of both the outer and inner dimensions of life.",
+              )}
+            </p>
+            <Link to="/framework" className="text-link">
+              {t("Khám phá góc nhìn của chúng tôi", "Explore our perspective")}
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+      <FrameworkSection />
+      <section className="section container approach-layout">
+        <div>
+          <SectionHeading
+            label={t("Cách tiếp cận giáo dục", "Our educational approach")}
+            title={t(
+              "Giáo dục là kiến tạo những điều kiện cho sự phát triển.",
+              "Education is about creating the conditions for development.",
+            )}
+            index="05"
+          />
+          <Link to="/learning" className="text-link">
+            {t("Tìm hiểu cách học", "Learn about our approach")}
+            <ArrowUpRight size={14} />
+          </Link>
+        </div>
+        <Principles />
+      </section>
+      <section className="section container">
+        <SectionHeading
+          label={t("Học tập & phát triển", "Learning & development")}
+          title={t(
+            "Bắt đầu hành trình khám phá bản thân.",
+            "Begin your journey of self-discovery.",
+          )}
+          index="06"
+        />
+        <CourseFeature />
+      </section>
+      <section className="section container">
+        <SectionHeading
+          label={t("Tri thức & góc nhìn", "Knowledge & insights")}
+          title={t("Những ý tưởng mở ra góc nhìn mới.", "Ideas that open new perspectives.")}
+          index="07"
+        />
+        <Resources />
+      </section>
+      <section className="container community-row">
+        <div>
+          <div className="eyebrow">08 / {t("Cộng đồng học tập", "Learning community")}</div>
+          <h2>{t("Phát triển trong sự kết nối.", "Growing through connection.")}</h2>
+        </div>
+        <div>
+          <p>
+            {t(
+              "Chúng tôi đang phát triển định hướng cộng đồng học tập — nơi sự kết nối đi cùng tôn trọng khác biệt và ranh giới cá nhân. Hoạt động cụ thể sẽ được công bố khi được xác nhận.",
+              "We are developing a learning community direction — where connection respects differences and personal boundaries. Specific activities will be announced once confirmed.",
+            )}
+          </p>
+          <Link to="/community" className="text-link">
+            {t("Tìm hiểu thêm", "Discover more")}
+            <ArrowUpRight size={14} />
+          </Link>
+        </div>
+      </section>
+      <FinalInvitation />
+    </>
   );
 }
