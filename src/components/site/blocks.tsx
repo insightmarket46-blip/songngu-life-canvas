@@ -62,10 +62,20 @@ export function GapsSection() {
       </div>
       <div className="gaps-grid">
         {content.items.map((item, i) => (
-          <article className="gap-item" key={i}>
-            <span className="gap-number">0{i + 1}</span>
-            <h3>{item.title}</h3>
-            <p>{item.body}</p>
+          <article className="gap-item" key={i} tabIndex={0}>
+            <div className="gap-flip">
+              <div className="gap-face gap-front">
+                <span className="gap-number">0{i + 1}</span>
+                <h3>{item.title}</h3>
+                <span className="gap-hint" aria-hidden="true">
+                  {t("Di chuột hoặc chạm để lật ↻", "Hover or tap to flip ↻")}
+                </span>
+              </div>
+              <div className="gap-face gap-back">
+                <span className="gap-number">0{i + 1}</span>
+                <p>{item.body}</p>
+              </div>
+            </div>
           </article>
         ))}
       </div>

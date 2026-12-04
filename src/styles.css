@@ -458,17 +458,47 @@
   border-bottom: 1px solid var(--border);
   border-radius: 0;
 }
+.gaps-grid {
+  gap: 24px;
+  border: 0;
+  padding-block: 8px;
+}
 .gap-item {
-  padding: 32px 32px 36px;
-  border-right: 1px solid var(--border);
-  border-radius: 0;
+  perspective: 1200px;
+  min-height: 300px;
+  outline: none;
+  cursor: pointer;
 }
-.gap-item:first-child {
-  padding-left: 0;
+.gap-flip {
+  position: relative;
+  height: 100%;
+  min-height: 300px;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.gap-item:last-child {
-  padding-right: 0;
-  border-right: 0;
+.gap-item:hover .gap-flip,
+.gap-item:focus-visible .gap-flip,
+.gap-item:focus .gap-flip {
+  transform: rotateY(180deg);
+}
+.gap-face {
+  position: absolute;
+  inset: 0;
+  padding: 30px;
+  border: 1px solid var(--figure-border);
+  border-radius: 16px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.gap-front {
+  background: var(--figure-surface);
+}
+.gap-back {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transform: rotateY(180deg);
+  justify-content: center;
 }
 .gap-number {
   color: var(--accent);
@@ -477,16 +507,31 @@
   display: block;
   margin-bottom: 25px;
 }
+.gap-back .gap-number {
+  font-size: 20px;
+  margin-bottom: 14px;
+}
 .gap-item h3 {
-  font-size: 19px;
-  line-height: 1.5;
-  font-weight: 550;
-  margin-bottom: 15px;
+  font-size: 21px;
+  line-height: 1.45;
+  font-weight: 650;
+}
+.gap-hint {
+  margin-top: auto;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
 }
 .gap-item p {
-  font-size: 12px;
-  color: var(--muted-foreground);
-  line-height: 1.95;
+  font-size: 13.5px;
+  line-height: 1.85;
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gap-flip {
+    transition: none;
+  }
 }
 .statement-band {
   background: var(--primary);
@@ -1397,11 +1442,8 @@
     grid-template-columns: 1fr;
   }
   .gap-item,
-  .gap-item:first-child,
-  .gap-item:last-child {
-    padding: 25px 0;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
+  .gap-flip {
+    min-height: 260px;
   }
   .gap-item:last-child {
     border-bottom: 0;
