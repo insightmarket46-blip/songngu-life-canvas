@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { gaps, philosophies, navItems } from "@/lib/site-content";
 import { useLanguage } from "./language";
 import reflection from "@/assets/reflection-study.jpg.asset.json";
+import capabilityArchitecture from "@/assets/human-capability-architecture.png.asset.json";
 export { PhilosophyFoundation as PhilosophySection } from "./philosophy";
 export function SectionHeading({
   label,
@@ -72,47 +73,21 @@ export function GapsSection() {
 export function ConceptVisual() {
   const { t } = useLanguage();
   return (
-    <div
-      className="concept-visual"
-      role="img"
-      aria-label={t(
-        "Sơ đồ khái niệm: từ những kỹ năng rời rạc đến năng lực kết nối, hai chiều phát triển hướng vào và hướng ra.",
-        "Concept diagram: from fragmented skills to connected capability, inward and outward dimensions of development.",
-      )}
-    >
+    <figure className="concept-visual">
       <div className="visual-top">
-        <span>{t("TỪ KỸ NĂNG ĐẾN NĂNG LỰC", "FROM SKILLS TO CAPABILITY")}</span>
+        <span>{t("KIẾN TRÚC NĂNG LỰC CON NGƯỜI", "HUMAN CAPABILITY ARCHITECTURE")}</span>
         <span>FIG. 01</span>
       </div>
-      <svg className="concept-svg" viewBox="0 0 460 370" aria-hidden="true">
-        <g className="faint">
-          <path d="M230 15v300M30 176h400" strokeDasharray="3 5" />
-          <circle cx="230" cy="176" r="143" />
-        </g>
-        <g className="diagram-outline">
-          <circle cx="188" cy="176" r="101" />
-          <circle cx="272" cy="176" r="101" />
-          <circle cx="230" cy="176" r="72" />
-          <path d="M118 44l112 132 118-87M230 176l-103 120M230 176l129 99" />
-        </g>
-        <g className="primary-fill">
-          <circle cx="118" cy="44" r="6" />
-          <circle cx="348" cy="89" r="4" />
-          <circle cx="359" cy="275" r="5" />
-          <circle cx="127" cy="296" r="4" />
-          <circle cx="90" cy="176" r="3" />
-          <circle cx="370" cy="176" r="3" />
-        </g>
-        <g className="brick-line">
-          <circle cx="230" cy="176" r="31" />
-          <path d="M230 130v92M184 176h92" />
-        </g>
-        <circle className="brick-fill" cx="230" cy="176" r="5" />
-        <g className="faint">
-          <path d="M61 20h14m-7-7v14M386 306h14m-7-7v14" />
-        </g>
-      </svg>
-      <div className="visual-bottom">
+      <img
+        className="concept-image"
+        src={capabilityArchitecture.url}
+        alt={t(
+          "Kiến trúc năng lực con người: Human Capability kết nối Life Skills, Human Development, Human Agency và Integration trên nền tảng Genius và Synergy.",
+          "Human capability architecture: Human Capability connects Life Skills, Human Development, Human Agency and Integration, grounded in Genius and Synergy.",
+        )}
+        fetchPriority="high"
+      />
+      <figcaption className="visual-bottom">
         <strong>
           {t("Kết nối.", "Connected.")}
           <br />
@@ -123,8 +98,8 @@ export function ConceptVisual() {
           <br />
           {t("MỘT HỆ THỐNG PHÁT TRIỂN", "ONE DEVELOPMENT SYSTEM")}
         </span>
-      </div>
-    </div>
+      </figcaption>
+    </figure>
   );
 }
 export function DraftNotice() {

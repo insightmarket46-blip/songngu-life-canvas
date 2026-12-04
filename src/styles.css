@@ -320,7 +320,7 @@
 }
 .hero h1 {
   font-size: 53px;
-  font-weight: 650;
+  font-weight: 750;
   line-height: 1.17;
   text-transform: uppercase;
   max-width: 740px;
@@ -331,6 +331,7 @@
 }
 .hero-subtitle {
   font-family: var(--font-serif);
+  font-weight: 600;
   font-style: italic;
   font-size: 19px;
   line-height: 1.65;
@@ -338,7 +339,8 @@
 }
 .hero-copy {
   font-size: 12px;
-  color: var(--muted-foreground);
+  font-weight: 600;
+  color: var(--foreground);
   max-width: 455px;
   margin-top: 15px;
   line-height: 1.9;
@@ -373,66 +375,46 @@
   background: var(--accent);
 }
 .concept-visual {
-  position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1.05;
-  padding: 28px;
-  background: var(--secondary);
-  overflow: hidden;
+  margin: 0;
+  min-width: 0;
 }
 .visual-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 9px;
-  color: var(--muted-foreground);
+  gap: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
 }
-.concept-svg {
+.visual-top span:last-child {
+  flex-shrink: 0;
+}
+.concept-image {
   width: 100%;
   height: auto;
   display: block;
-  margin-top: 15px;
-}
-.concept-svg .primary-fill {
-  fill: var(--primary);
-}
-.concept-svg .brick-fill {
-  fill: var(--accent);
-}
-.concept-svg .diagram-outline {
-  fill: none;
-  stroke: var(--diagram-line);
-  stroke-width: 1;
-}
-.concept-svg .faint {
-  fill: none;
-  stroke: var(--diagram-faint);
-  stroke-width: 1;
-}
-.concept-svg .brick-line {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1;
+  margin-block: 18px;
+  object-fit: contain;
 }
 .visual-bottom {
-  position: absolute;
-  left: 28px;
-  right: 28px;
-  bottom: 26px;
   display: flex;
   justify-content: space-between;
   align-items: end;
+  gap: 16px;
 }
 .visual-bottom strong {
   font-family: var(--font-serif);
   font-size: 26px;
   line-height: 1.2;
-  font-weight: 400;
+  font-weight: 700;
 }
 .visual-bottom span {
-  font-size: 9px;
+  font-size: 10px;
+  font-weight: 700;
   text-align: right;
-  color: var(--muted-foreground);
+  color: var(--primary);
 }
 .section {
   padding-block: 90px;
@@ -1373,19 +1355,6 @@
   .editorial-button {
     padding-inline: 16px;
     font-size: 11px;
-  }
-  .concept-visual {
-    aspect-ratio: 1.12;
-    padding: 22px;
-  }
-  .concept-svg {
-    margin-top: 0;
-    max-height: 275px;
-  }
-  .visual-bottom {
-    bottom: 22px;
-    left: 22px;
-    right: 22px;
   }
   .visual-bottom strong {
     font-size: 23px;
