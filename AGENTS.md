@@ -37,3 +37,4 @@ use the editor.
 - Provide language state in the root layout, defaulting to Vietnamese without browser-storage initialization; this keeps SSR hydration consistent and language selection intact during navigation.
 - Gate course registration through explicit approval state; proposed offerings must not render enrollment or payment controls.
 - Keep the foundational philosophy in typed bilingual article data and one shared summary block linked to its own content route; this keeps the homepage, organization and framework presentations consistent.
+- Keep interactive philosophy content in typed bilingual data and a dedicated presentation block, with the original essay available in an expandable section; this separates exploration from long-form reading without duplicating shared summaries.

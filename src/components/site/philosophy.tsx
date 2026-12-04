@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { developmentalPrinciples, philosophyArticle } from "@/lib/philosophy-content";
 import { useLanguage } from "./language";
+import { PhilosophyExperience } from "./philosophy-experience";
 
 export function PhilosophyFoundation({ showLink = true }: { showLink?: boolean }) {
   const { t, language } = useLanguage();
@@ -141,21 +142,9 @@ export function PhilosophyPage() {
   );
   return (
     <>
-      <div className="container philosophy-intro">
-        <div className="breadcrumb">
-          <Link to="/">{t("Trang chủ", "Home")}</Link> /{" "}
-          {t("Nền tảng triết lý", "Foundational philosophy")}
-        </div>
-        <div className="eyebrow">Life Skills &amp; Human Development Education</div>
-        <h1>{t("Nền tảng triết lý", "Foundational philosophy")}</h1>
-        <p>
-          {t(
-            "Tiềm năng độc bản. Phát triển con người. Đồng kiến tạo giá trị.",
-            "Unique potential. Human development. Co-creating value.",
-          )}
-        </p>
-      </div>
-      <PhilosophyFoundation showLink={false} />
+      <PhilosophyExperience />
+      <details className="philosophy-full-essay">
+        <summary className="container">{t("Bài viết đầy đủ: Hai tầng triết lý nền tảng", "Full essay: Two foundational philosophies")}</summary>
       <div className="container philosophy-editorial">
         <aside className="philosophy-contents">
           <div className="eyebrow">{t("Trong bài viết", "In this essay")}</div>
@@ -205,6 +194,7 @@ export function PhilosophyPage() {
           })}
         </article>
       </div>
+      </details>
     </>
   );
 }

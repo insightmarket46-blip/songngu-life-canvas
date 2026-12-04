@@ -86,6 +86,88 @@
     color: var(--primary-foreground);
   }
 }
+.philosophy-opening { padding-block: 40px 36px; max-width: 900px; text-align: center; }
+.philosophy-opening .breadcrumb { text-align: left; margin-bottom: 28px; }
+.philosophy-opening .eyebrow { justify-content: center; color: var(--accent); }
+.philosophy-opening h1 { font-family: var(--font-serif); font-size: 46px; font-weight: 400; line-height: 1.25; margin: 22px auto; }
+.philosophy-opening > p { max-width: 700px; margin-inline: auto; font-size: 17px; color: var(--muted-foreground); }
+.philosophy-opening em { color: var(--foreground); }
+.philosophy-scroll { display: inline-flex; color: var(--accent); padding: 14px; margin-top: 18px; }
+.philosophy-experience-band { background: var(--surface-light); border-block: 1px solid var(--border); padding-block: 64px; scroll-margin-top: 20px; }
+.philosophy-section-heading { max-width: 740px; margin-bottom: 36px; }
+.philosophy-section-heading .eyebrow { color: var(--accent); margin-bottom: 18px; }
+.philosophy-section-heading h2 { font-family: var(--font-serif); font-size: 34px; font-weight: 400; line-height: 1.4; }
+.philosophy-section-heading p { margin-top: 18px; color: var(--muted-foreground); }
+.philosophy-pillar-layout { display: grid; grid-template-columns: minmax(300px, .85fr) minmax(0, 1.15fr); gap: 60px; align-items: center; }
+.philosophy-orbit { position: relative; width: 100%; max-width: 420px; height: auto; aspect-ratio: 1; display: block; padding: 0; border-radius: 0; background: transparent; }
+.philosophy-orbit > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--diagram-line); stroke-width: 1; }
+.philosophy-orbit circle { stroke-dasharray: 4 5; }
+.philosophy-orbit path { stroke: var(--diagram-faint); }
+.philosophy-orbit-center { position: absolute; inset: 42% 20% auto; text-align: center; color: var(--muted-foreground); font-size: 11px; pointer-events: none; }
+.philosophy-orbit-center strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: 21px; color: var(--primary); }
+.philosophy-node { position: absolute; display: flex; flex-direction: column; gap: 8px; white-space: normal; text-align: center; width: 130px; min-height: 76px; padding: 12px 8px; border-radius: 0; border: 1px solid var(--border); background: var(--surface-light); box-shadow: none; font-size: 12px; }
+.philosophy-node[data-state="active"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); box-shadow: none; }
+.philosophy-node-0 { top: 4%; left: 50%; transform: translateX(-50%); }
+.philosophy-node-1 { bottom: 14%; left: 0; }
+.philosophy-node-2 { bottom: 14%; right: 0; }
+.philosophy-pillar-panels { min-height: 420px; }
+.philosophy-pillar-panel { margin-top: 0; }
+.philosophy-pillar-panel .eyebrow { color: var(--accent); }
+.philosophy-pillar-panel .eyebrow::before { display: none; }
+.philosophy-pillar-panel h3 { font-family: var(--font-serif); font-size: 29px; font-weight: 400; line-height: 1.4; margin-block: 20px; }
+.philosophy-pillar-panel p { color: var(--muted-foreground); line-height: 1.95; }
+.philosophy-pillar-panel blockquote { border-left: 2px solid var(--accent); padding-left: 20px; margin: 25px 0 0; font-family: var(--font-serif); font-style: italic; font-size: 17px; color: var(--primary); }
+.philosophy-comparison { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+.philosophy-comparison th, .philosophy-comparison td { text-align: left; padding: 24px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.philosophy-comparison th:first-child { width: 22%; padding-left: 0; }
+.philosophy-comparison thead th { font-size: 12px; font-weight: 600; border-top: 1px solid var(--border); }
+.philosophy-comparison td { color: var(--muted-foreground); }
+.philosophy-comparison td:last-child, .philosophy-comparison thead th:last-child { color: var(--primary); background: var(--secondary); }
+.comparison-mobile-label { display: none; }
+.philosophy-principles-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; }
+.philosophy-accordion { border-top: 1px solid var(--border); }
+.philosophy-principle-trigger { gap: 18px; align-items: start; padding-block: 24px; }
+.principle-number { color: var(--accent); font-family: var(--font-serif); font-size: 20px; }
+.principle-heading { flex: 1; min-width: 0; }
+.principle-heading strong { display: block; font-size: 17px; font-weight: 500; }
+.principle-heading > span { display: block; margin-top: 8px; font-size: 12px; color: var(--muted-foreground); font-weight: 400; }
+.philosophy-principle-body { padding-left: 43px; line-height: 1.9; color: var(--muted-foreground); }
+.philosophy-reflection { border-left: 2px solid var(--accent); margin-block: 22px 10px; padding-left: 18px; }
+.philosophy-reflection > div { display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--accent); margin-bottom: 10px; }
+.philosophy-reflection p { color: var(--foreground); font-family: var(--font-serif); font-style: italic; }
+.philosophy-next h3 { font-size: 29px; }
+.philosophy-next p { margin-bottom: 24px; }
+.philosophy-next .editorial-button { white-space: normal; height: auto; min-height: 48px; }
+.philosophy-full-essay { border-top: 1px solid var(--border); padding-block: 30px; }
+.philosophy-full-essay > summary { cursor: pointer; color: var(--primary); font-family: var(--font-serif); font-size: 20px; }
+@media (max-width: 900px) {
+  .philosophy-pillar-layout, .philosophy-principles-layout { grid-template-columns: 1fr; gap: 28px; }
+  .philosophy-orbit { margin-inline: auto; }
+  .philosophy-pillar-panels { min-height: 360px; }
+}
+@media (max-width: 700px) {
+  .philosophy-opening { padding-block: 26px 22px; }
+  .philosophy-opening h1 { font-size: 32px; margin-block: 18px; }
+  .philosophy-opening > p { font-size: 14px; }
+  .philosophy-opening .breadcrumb { margin-bottom: 18px; }
+  .philosophy-scroll { margin-top: 10px; }
+  .philosophy-experience-band { padding-block: 44px; }
+  .philosophy-section-heading h2 { font-size: 27px; }
+  .philosophy-pillar-panel h3 { font-size: 25px; }
+  .philosophy-pillar-panels { min-height: 470px; }
+  .philosophy-node { width: 118px; font-size: 11px; }
+  .philosophy-comparison, .philosophy-comparison tbody { display: block; }
+  .philosophy-comparison thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .philosophy-comparison tr { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--border); margin-bottom: 24px; }
+  .philosophy-comparison th:first-child { width: auto; padding: 16px 0; }
+  .philosophy-comparison td { display: block; padding: 16px; }
+  .comparison-mobile-label { display: block; font-size: 10px; font-weight: 600; margin-bottom: 10px; color: var(--foreground); }
+  .philosophy-principle-body { padding-left: 0; }
+  .philosophy-next h3 { font-size: 25px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .philosophy-pillar-panel { animation: fade-in 250ms ease-out; }
+}
 .container {
   width: min(1280px, calc(100% - 96px));
   margin-inline: auto;

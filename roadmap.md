@@ -1,4 +1,5 @@
 # Website delivery
+- [x] Integrate the supplied interactive philosophy page with bilingual pillars, comparison, reflective principles and existing navigation.
 - [x] Build bilingual public pages and precise gaps section from supplied briefs.
 - [x] Verify language switching, navigation, framework, proposed course and mobile layout.
 - [ ] Publish verified contact information — awaiting the owner's email.
