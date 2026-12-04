@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Info, Plus } from "lucide-react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
@@ -49,6 +49,83 @@ export function PageIntro({
     </div>
   );
 }
+function GapMotif({ index }: { index: number }) {
+  if (index === 0)
+    return (
+      <svg className="gap-motif" viewBox="0 0 56 32" fill="none" aria-hidden="true">
+        <line className="motif-a" x1="4" y1="8" x2="22" y2="8" />
+        <line className="motif-b" x1="28" y1="16" x2="50" y2="16" />
+        <line className="motif-c" x1="12" y1="24" x2="34" y2="24" />
+      </svg>
+    );
+  if (index === 1)
+    return (
+      <svg className="gap-motif" viewBox="0 0 56 32" fill="none" aria-hidden="true">
+        <line x1="4" y1="16" x2="20" y2="16" />
+        <line x1="36" y1="16" x2="52" y2="16" />
+        <circle className="motif-dot" cx="20" cy="16" r="3" fill="currentColor" />
+      </svg>
+    );
+  return (
+    <svg className="gap-motif" viewBox="0 0 56 32" fill="none" aria-hidden="true">
+      <circle className="motif-ring" cx="20" cy="16" r="9" />
+      <circle cx="42" cy="16" r="3" fill="currentColor" />
+    </svg>
+  );
+}
+type GapItem = (typeof gaps)["vi"]["items"][number];
+function GapCard({ index, item }: { index: number; item: GapItem }) {
+  const { t } = useLanguage();
+  const [flipped, setFlipped] = useState(false);
+  const n = `0${index + 1}`;
+  return (
+    <article
+      className={`gap-item${flipped ? " is-flipped" : ""}`}
+      tabIndex={0}
+      role="button"
+      aria-pressed={flipped}
+      aria-label={`${n}: ${item.title}`}
+      onClick={() => setFlipped((v) => !v)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setFlipped((v) => !v);
+        }
+      }}
+    >
+      <div className="gap-flip">
+        <div className="gap-face gap-front">
+          <div className="gap-top">
+            <span className="gap-number">{n}</span>
+            <GapMotif index={index} />
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+          <div className="gap-footer">
+            <span>{t("Khoảng trống", "The Gap")}</span>
+            <span>{t("Xem chuyển hóa ↻", "See our shift ↻")}</span>
+          </div>
+        </div>
+        <div className="gap-face gap-back" aria-hidden={!flipped}>
+          <span className="gap-label">
+            {n} / {t("SỰ CHUYỂN HÓA", "THE SHIFT")}
+          </span>
+          <h3>{item.shiftTitle}</h3>
+          <p>{item.shiftBody}</p>
+          <p className="gap-shift">
+            <strong>{t("Chuyển hóa:", "Shift:")}</strong> {item.shift}
+          </p>
+          <div className="gap-footer">
+            <span>
+              {t("Góc nhìn", "Perspective")} {n}
+            </span>
+            <span>{t("Lật lại ↺", "Flip back ↺")}</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
 export function GapsSection() {
   const { language, t } = useLanguage();
   const content = gaps[language];
@@ -62,21 +139,7 @@ export function GapsSection() {
       </div>
       <div className="gaps-grid">
         {content.items.map((item, i) => (
-          <article className="gap-item" key={i} tabIndex={0}>
-            <div className="gap-flip">
-              <div className="gap-face gap-front">
-                <span className="gap-number">0{i + 1}</span>
-                <h3>{item.title}</h3>
-                <span className="gap-hint" aria-hidden="true">
-                  {t("Di chuột hoặc chạm để lật ↻", "Hover or tap to flip ↻")}
-                </span>
-              </div>
-              <div className="gap-face gap-back">
-                <span className="gap-number">0{i + 1}</span>
-                <p>{item.body}</p>
-              </div>
-            </div>
-          </article>
+          <GapCard key={i} index={i} item={item} />
         ))}
       </div>
     </section>
